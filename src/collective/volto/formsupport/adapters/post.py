@@ -60,14 +60,67 @@ class PostAdapter:
                 continue
             new_field = deepcopy(form_field)
             value = new_field.get("value", "")
+
             if isinstance(value, str):
                 stream = transforms.convertTo("text/plain", value, mimetype="text/html")
                 new_field["value"] = stream.getData().strip()
             fixed_fields.append(new_field)
 
-        form_data["data"] = fixed_fields
+        form_data["data"] = self.normalize_checkbox_fields(
+            block=block,
+            fields=fixed_fields,
+            raw_fields=form_data.get("data", []),
+        )
 
         return form_data
+
+    def normalize_checkbox_fields(self, block, fields, raw_fields):
+        """
+        Single checkbox fields (field_type == "checkbox") are always returned,
+        even if not sent by the frontend (unchecked checkboxes are not sent),
+        and their value is converted to a translated "Yes" / "No".
+
+        The frontend sends an unchecked (toggled off) checkbox with the
+        subblock "id" instead of its "field_id", so we look for both.
+        """
+
+        CHECKBOX_LABEL_TRUE = _("checkbox_value_true", default="Yes")
+        CHECKBOX_LABEL_FALSE = _("checkbox_value_false", default="No")
+
+        checkbox_subblocks = [
+            x
+            for x in block.get("subblocks", [])
+            if x.get("field_type", "") == "checkbox" and x.get("field_id", "")
+        ]
+        if not checkbox_subblocks:
+            return fields
+
+        checkbox_ids = [x["field_id"] for x in checkbox_subblocks]
+        result = [x for x in fields if x.get("field_id", "") not in checkbox_ids]
+
+        raw_by_id = {}
+        for item in raw_fields:
+            item_id = item.get("field_id", "")
+            if item_id and item_id not in raw_by_id:
+                raw_by_id[item_id] = item
+
+        for subblock in checkbox_subblocks:
+            field_id = subblock["field_id"]
+            raw = raw_by_id.get(field_id) or raw_by_id.get(subblock.get("id", "")) or {}
+            # the frontend sends checkbox values as JSON booleans
+            checked = raw.get("value", False) is True
+            new_field = deepcopy(raw)
+            new_field["field_id"] = field_id
+            new_field["label"] = (
+                subblock.get("label", "") or raw.get("label", "") or field_id
+            )
+            new_field["value"] = translate(
+                CHECKBOX_LABEL_TRUE if checked else CHECKBOX_LABEL_FALSE,
+                context=self.request,
+            )
+            result.append(new_field)
+
+        return result
 
     def get_block_data(self, block_id):
         blocks = get_blocks(self.context)
