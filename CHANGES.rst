@@ -4,8 +4,8 @@ Changelog
 3.3.4 (unreleased)
 ------------------
 
-- Nothing changed yet.
-
+- Checkbox fields are always returned even if not sent by the frontend.
+  [daniele]
 
 3.3.3 (2026-10-06)
 ------------------
