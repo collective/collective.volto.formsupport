@@ -4,6 +4,7 @@ from collective.volto.formsupport.interfaces import IPostAdapter
 from collective.volto.formsupport.restapi.services.submit_form.field import (
     construct_fields,
 )
+from collective.volto.formsupport.utils import custom_field_id
 from collective.volto.formsupport.utils import get_blocks
 from collective.volto.otp.utils import validate_email_token
 from copy import deepcopy
@@ -243,7 +244,7 @@ class PostAdapter:
                             **field,
                             **submitted_field,
                             "display_value_mapping": field.get("display_values"),
-                            "custom_field_id": self.block.get(field["field_id"]),
+                            "custom_field_id": custom_field_id(self.block, field),
                         }
                     )
         return construct_fields(fields_data)

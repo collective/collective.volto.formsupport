@@ -24,6 +24,7 @@ from collective.volto.formsupport.interfaces import IPostEvent
 from collective.volto.formsupport.restapi.services.submit_form.field import (
     construct_fields,
 )
+from collective.volto.formsupport.utils import custom_field_id
 from collective.volto.formsupport.utils import get_blocks
 from plone.protect.interfaces import IDisableCSRFProtection
 from plone.registry.interfaces import IRegistry
@@ -107,7 +108,7 @@ class SubmitPost(Service):
                             **field,
                             **submitted_field,
                             "display_value_mapping": field.get("display_values"),
-                            "custom_field_id": self.block.get(field["field_id"]),
+                            "custom_field_id": custom_field_id(self.block, field),
                             # We're straying from how validations are serialized and deserialized here to make our lives easier.
                             #   Let's use a dictionary of {'validation_id': {'setting_id': 'setting_value'}} when working inside fields for simplicity.
                             "validations": validations_for_field,

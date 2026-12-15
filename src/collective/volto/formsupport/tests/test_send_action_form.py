@@ -1572,6 +1572,63 @@ class TestMailSend(unittest.TestCase):
             )
             self.assertEqual(field.text, form_data[index]["value"])
 
+    def test_send_xml_names_a_field_by_its_own_custom_field_id(self):
+        """A field may hold its custom id itself (`custom_field_id` on the
+        subblock), rather than in the block's id mapping: the XML names its
+        value by it."""
+        self.document.blocks = {
+            "form-id": {
+                "@type": "form",
+                "send": True,
+                "attachXml": True,
+                "subblocks": [
+                    {
+                        "field_id": "1669331907179",
+                        "label": "Your email",
+                        "field_type": "text",
+                        "custom_field_id": "email",
+                    },
+                    {
+                        "field_id": "1669331917947",
+                        "label": "Your first name",
+                        "field_type": "text",
+                    },
+                ],
+            },
+        }
+        transaction.commit()
+
+        response = self.submit_form(
+            data={
+                "from": "john@doe.com",
+                "data": [
+                    {
+                        "field_id": "1669331907179",
+                        "label": "Your email",
+                        "value": "john@doe.com",
+                    },
+                    {
+                        "field_id": "1669331917947",
+                        "label": "Your first name",
+                        "value": "John",
+                    },
+                ],
+                "subject": "test subject",
+                "block_id": "form-id",
+            },
+        )
+        transaction.commit()
+        self.assertEqual(response.status_code, 200)
+        msg = self.mailhost.messages[0]
+        if isinstance(msg, bytes) and bytes is not str:
+            msg = msg.decode("utf-8")
+        parsed_msgs = Parser().parsestr(msg)
+        xml_tree = ET.fromstring(parsed_msgs.get_payload()[1].get_payload(decode=True))
+        self.assertEqual(
+            [(field.get("name"), field.text) for field in xml_tree],
+            [("email", "john@doe.com"), ("1669331917947", "John")],
+        )
+
     def test_submit_return_400_if_malformed_email_in_email_field(self):
         """
         email fields in frontend are set as "from" field_type

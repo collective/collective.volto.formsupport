@@ -39,3 +39,10 @@ def get_blocks(context):
     flat = list(flatten_block_hierachy(blocks)) if blocks else []
 
     return dict(flat)
+
+
+def custom_field_id(block, field):
+    """The custom id a form field's value is stored and sent under, if it
+    has one: its own (`custom_field_id` on the subblock), else the block's
+    id mapping (a key of the block named by the field's id)."""
+    return field.get("custom_field_id") or block.get(field["field_id"])

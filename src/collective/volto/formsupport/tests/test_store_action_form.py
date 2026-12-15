@@ -320,6 +320,48 @@ class TestMailStore(unittest.TestCase):
         self.assertTrue(sorted_data[0][-1].startswith(now))
         self.assertTrue(sorted_data[1][-1].startswith(now))
 
+    def test_store_a_field_with_its_own_custom_field_id(self):
+        """A field may hold its custom id itself (`custom_field_id` on the
+        subblock), rather than in the block's id mapping: its value is
+        stored, under that id, and exported under its label."""
+        self.document.blocks = {
+            "form-id": {
+                "@type": "form",
+                "store": True,
+                "subblocks": [
+                    {
+                        "field_id": "message",
+                        "label": "Message",
+                        "field_type": "text",
+                    },
+                    {
+                        "field_id": "1669331917947",
+                        "label": "Your first name",
+                        "field_type": "text",
+                        "custom_field_id": "first_name",
+                    },
+                ],
+            },
+        }
+        transaction.commit()
+        response = self.submit_form(
+            data={
+                "from": "john@doe.com",
+                "data": [
+                    {"field_id": "message", "value": "just want to say hi"},
+                    {"field_id": "1669331917947", "value": "John"},
+                ],
+                "subject": "test subject",
+                "block_id": "form-id",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        response = self.export_csv()
+        data = [*csv.reader(StringIO(response.text), delimiter=",")]
+        self.assertEqual(len(data), 2)
+        self.assertEqual(data[0], ["Message", "Your first name", "date"])
+        self.assertEqual(data[1][:-1], ["just want to say hi", "John"])
+
     def test_display_values(self):
         self.document.blocks = {
             "form-id": {

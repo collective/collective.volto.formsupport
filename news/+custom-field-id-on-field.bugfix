@@ -1,0 +1,1 @@
+A field that holds its own custom id (``custom_field_id`` on the subblock) is stored and sent under it, in the XML attachment and in stored data, as one named in the block's id mapping is. Before, its value was sent in the XML under the field's id, and left out of the stored data. @djay
