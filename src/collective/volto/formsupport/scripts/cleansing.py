@@ -9,18 +9,6 @@ import sys
 import transaction
 
 
-@click.command(
-    help=(
-        "bin/instance -OPlone run bin/formsupport_data_cleansing [--dryrun|--no-dryrun]"
-    ),
-    context_settings={"ignore_unknown_options": True, "allow_extra_args": True},
-)
-@click.option(
-    "--dryrun/--no-dryrun",
-    is_flag=True,
-    default=True,
-    help="--dryrun (default) simulate, --no-dryrun actually save the changes",
-)
 def _clean_form_block(obj, request, content_path, block_id, block):
     if block.get("@type", "") != "form" or not block.get("store", False):
         return
@@ -41,6 +29,18 @@ def _clean_form_block(obj, request, content_path, block_id, block):
         )
 
 
+@click.command(
+    help=(
+        "bin/instance -OPlone run bin/formsupport_data_cleansing [--dryrun|--no-dryrun]"
+    ),
+    context_settings={"ignore_unknown_options": True, "allow_extra_args": True},
+)
+@click.option(
+    "--dryrun/--no-dryrun",
+    is_flag=True,
+    default=True,
+    help="--dryrun (default) simulate, --no-dryrun actually save the changes",
+)
 def main(dryrun):
     if dryrun:
         print("CHECK ONLY")
