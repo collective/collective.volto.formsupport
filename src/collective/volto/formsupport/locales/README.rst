@@ -2,8 +2,8 @@ Adding and updating locales
 ---------------------------
 
 For every language you want to translate into you need a
-locales/[language]/LC_MESSAGES/collective.task.po
-(e.g. locales/de/LC_MESSAGES/collective.task.po)
+locales/[language]/LC_MESSAGES/collective.volto.formsupport.po
+(e.g. locales/de/LC_MESSAGES/collective.volto.formsupport.po)
 
 For German
 
@@ -11,16 +11,16 @@ For German
 
     $ mkdir de
 
-For updating locales
+For updating locales (from the repository root)
 
 .. code-block:: console
 
-    $ ./bin/update_locale
+    $ make i18n
 
 Note
 ----
 
-The script uses gettext package for internationalization.
+The script uses the gettext package for internationalization.
 
 Install it before running the script.
 
