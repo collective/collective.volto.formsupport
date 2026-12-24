@@ -81,6 +81,9 @@ Source = "https://github.com/collective/collective.volto.formsupport"
 Tracker = "https://github.com/collective/collective.volto.formsupport/issues"
 
 
+[project.scripts]
+formsupport_data_cleansing = "collective.volto.formsupport.scripts.cleansing:main"
+
 [project.entry-points."plone.autoinclude.plugin"]
 target = "plone"
 

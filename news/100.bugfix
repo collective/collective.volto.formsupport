@@ -1,0 +1,4 @@
+Restore the ``formsupport_data_cleansing`` console script in ``pyproject.toml``,
+so the documented GDPR data cleansing command works again. The ``update_locale``
+script was intentionally removed: translations are now updated with ``make i18n``
+(``locales/__main__.py``). @wesleybl
