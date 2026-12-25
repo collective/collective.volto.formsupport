@@ -9,8 +9,6 @@
 
 <!-- towncrier release notes start -->
 
-## 3.3.4 (unreleased)
-
 ## 3.3.3 (2026-10-06)
 
 - Add date filtering and optional batching to the `@form-data` endpoint.
