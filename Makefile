@@ -50,7 +50,7 @@ help: ## This help message
 requirements-mxdev.txt: pyproject.toml mx.ini Makefile ## Generate constraints file
 	@echo "$(GREEN)==> Generate constraints file$(RESET)"
 	@echo '-c https://dist.plone.org/release/$(PLONE_VERSION)/constraints.txt' > requirements.txt
-	@uvx --with 'mxdev[uv]' mxdev -c mx.ini
+	@uvx 'mxdev[uv]' -c mx.ini
 
 $(VENV_FOLDER): requirements-mxdev.txt ## Install dependencies
 	@echo "$(GREEN)==> Install environment$(RESET)"
@@ -106,14 +106,14 @@ lint: ## Check and fix code base according to Plone standards
 	@uvx ruff@latest check --fix --config $(BACKEND_FOLDER)/pyproject.toml
 	@uvx pyroma@latest -d .
 	@uvx check-python-versions@latest .
-	@uvx zpretty@latest --check src
+	@uvx --python '>=3.11' --from 'zpretty>=5.0.0' zpretty --check src
 
 .PHONY: format
 format: ## Check and fix code base according to Plone standards
 	@echo "$(GREEN)==> Format codebase$(RESET)"
 	@uvx ruff@latest check --select I --fix --config $(BACKEND_FOLDER)/pyproject.toml
 	@uvx ruff@latest format --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx zpretty@latest -i src
+	@uvx --python '>=3.11' --from 'zpretty>=5.0.0' zpretty -i src
 
 .PHONY: check
 check: format lint ## Check and fix code base according to Plone standards
