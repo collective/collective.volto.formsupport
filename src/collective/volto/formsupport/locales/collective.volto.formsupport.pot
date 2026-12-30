@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-04 11:01+0000\n"
+"POT-Creation-Date: 2026-12-29 17:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,27 +74,27 @@ msgid "Volto: Form support (uninstall)"
 msgstr ""
 
 #. Default: "Attachments too big. You uploaded ${uploaded_str}, but limit is ${max} MB. Try to compress files."
-#: ../adapters/post.py:288
+#: ../adapters/post.py:290
 msgid "attachments_too_big"
 msgstr ""
 
 #. Default: "Block with @type \"form\" and id \"$block\" not found in this context: $context"
-#: ../adapters/post.py:152
+#: ../adapters/post.py:154
 msgid "block_form_not_found_label"
 msgstr ""
 
 #. Default: "No"
-#: ../adapters/post.py:88
-msgid "checkbox_value_false"
-msgstr ""
+#: ../utils.py:48
+msgid "boolean_no"
+msgstr "No"
 
 #. Default: "Yes"
-#: ../adapters/post.py:87
-msgid "checkbox_value_true"
-msgstr ""
+#: ../utils.py:48
+msgid "boolean_yes"
+msgstr "Sì"
 
 #. Default: "Empty form data."
-#: ../adapters/post.py:178
+#: ../adapters/post.py:180
 msgid "empty_form_data"
 msgstr ""
 
@@ -109,22 +109,22 @@ msgid "mail_send_exception"
 msgstr ""
 
 #. Default: "You need to set at least one form action between \"send\" and \"store\"."
-#: ../adapters/post.py:167
+#: ../adapters/post.py:169
 msgid "missing_action"
 msgstr ""
 
 #. Default: "Missing block_id"
-#: ../adapters/post.py:145
+#: ../adapters/post.py:147
 msgid "missing_blockid_label"
 msgstr ""
 
 #. Default: "Missing OTP value. Unable to submit the form."
-#: ../adapters/post.py:247
+#: ../adapters/post.py:249
 msgid "otp_validation_missing_value"
 msgstr ""
 
 #. Default: "${email}'s OTP is wrong"
-#: ../adapters/post.py:256
+#: ../adapters/post.py:258
 msgid "otp_validation_wrong_value"
 msgstr ""
 
@@ -134,11 +134,11 @@ msgid "send_mail_text_table"
 msgstr ""
 
 #. Default: "Missing required field: subject or from."
-#: ../restapi/services/submit_form/post.py:191
+#: ../restapi/services/submit_form/post.py:197
 msgid "send_required_field_missing"
 msgstr ""
 
 #. Default: "Email not valid in \"${field}\" field."
-#: ../adapters/post.py:210
+#: ../adapters/post.py:212
 msgid "wrong_email"
 msgstr ""

@@ -1,8 +1,9 @@
 from collections import deque
+from collective.volto.formsupport import _
+from zope.i18n import translate
 
 import copy
 import json
-
 
 EMAIL_OTP_LIFETIME = 5 * 60
 
@@ -39,3 +40,10 @@ def get_blocks(context):
     flat = list(flatten_block_hierachy(blocks)) if blocks else []
 
     return dict(flat)
+
+
+def translate_boolean(value, request):
+    if not isinstance(value, bool):
+        return value
+    msg = _("boolean_yes", default="Yes") if value else _("boolean_no", default="No")
+    return translate(msg, context=request)

@@ -10,7 +10,6 @@ import logging
 import os
 import re
 
-
 try:
     from plone.base.interfaces.controlpanel import IMailSchema
 except ImportError:
@@ -21,7 +20,7 @@ from collective.volto.formsupport.events import FormSubmittedEvent
 from collective.volto.formsupport.interfaces import IFormDataStore
 from collective.volto.formsupport.interfaces import IPostAdapter
 from collective.volto.formsupport.interfaces import IPostEvent
-from collective.volto.formsupport.utils import get_blocks
+from collective.volto.formsupport.utils import get_blocks, translate_boolean
 from plone.protect.interfaces import IDisableCSRFProtection
 from plone.registry.interfaces import IRegistry
 from plone.restapi.services import Service
@@ -35,7 +34,6 @@ from zope.event import notify
 from zope.i18n import translate
 from zope.interface import alsoProvides
 from zope.interface import implementer
-
 
 logger = logging.getLogger(__name__)
 CTE = os.environ.get("MAIL_CONTENT_TRANSFER_ENCODING", None)
@@ -177,7 +175,8 @@ class SubmitPost(Service):
 
             for match in matches:
                 if field_id in match:
-                    subject = subject.replace(match, str(i.get("value")))
+                    value = translate_boolean(i.get("value"), self.request)
+                    subject = subject.replace(match, str(value))
 
         return subject
 

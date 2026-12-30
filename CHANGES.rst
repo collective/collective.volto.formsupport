@@ -4,7 +4,8 @@ Changelog
 3.3.4 (unreleased)
 ------------------
 
-- Checkbox fields are always returned even if not sent by the frontend.
+- Translated checkboxes.
+- Added tests: email body and subject with true/false, boolean in the store, empty date.
   [daniele]
 
 3.3.3 (2026-10-06)
